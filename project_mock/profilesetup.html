@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kinder - პროფილის შევსება</title>
+    <link rel="icon" type="image/png" href="images/logo no bg.png">
+    <!-- დავაკავშიროთ CSS ფაილს -->
+    <link rel="stylesheet" href="profilesetup.css">
+</head>
+<body>
+
+    <div class="container">
+        <!-- საიტის ლოგოს და სლოგანის გამოტანა -->
+        <div class="logo_box">
+            <img src="images/logo no bg.png" alt="Kinder logo" class="logo_img">
+            <p class="slogan_txt">a kinder way to meet</p>
+        </div>
+
+        <!-- საიტის სათაურის გამოტანა -->
+        <h2 class="page_title">პროფილის შევსება</h2>
+
+        <form id="profile_form">
+            <!-- ფოტოს შეყვანა -->
+            <div class="input_box">
+                <label for="photo_input">ფოტო</label>
+                <input type="file" id="photo_input" accept="image/*" required>
+                <small class="error" id="photo_error"></small>
+            </div>
+            <!-- მომხმარებლის სახელის შეყვანა -->
+            <div class="input_box">
+                <label for="username_input">მომხმარებლის სახელი</label>
+                <input type="text" id="username_input" required>
+                <small class="error" id="username_error"></small>
+            </div>
+            <!-- ასაკის შეყვანა -->
+            <div class="input_box">
+                <label for="age_input">ასაკი</label>
+                <select id="age_input" required>
+                    <option value="">აირჩიეთ ასაკი</option>
+                    <option value="18">18</option>
+                    <option value="19">19</option>
+                    <option value="20">20</option>
+                    <option value="21">21</option>
+                    <option value="22">22</option>
+                    <option value="23">23</option>
+                    <option value="24">24</option>
+                    <option value="25">25</option>
+                    <option value="26">26</option>
+                    <option value="27">27</option>
+                    <option value="28">28</option>
+                    <option value="29">29</option>
+                    <option value="30">30</option>
+                    <option value="31">31</option>
+                    <option value="32">32</option>
+                    <option value="33">33</option>
+                    <option value="34">34</option>
+                    <option value="35">35</option>
+                    <option value="36">36</option>
+                    <option value="37">37</option>
+                    <option value="38">38</option>
+                    <option value="39">39</option>
+                    <option value="40">40</option>
+                    <option value="41">41</option>
+                    <option value="42">42</option>
+                    <option value="43">43</option>
+                    <option value="44">44</option>
+                    <option value="45">45</option>
+                    <option value="46">46</option>
+                    <option value="47">47</option>
+                    <option value="48">48</option>
+                    <option value="49">49</option>
+                    <option value="50">50</option>
+                    <option value="51">51</option>
+                    <option value="52">52</option>
+                    <option value="53">53</option>
+                    <option value="54">54</option>
+                    <option value="55">55</option>
+                    <option value="56">56</option>
+                    <option value="57">57</option>
+                    <option value="58">58</option>
+                    <option value="59">59</option>
+                    <option value="60">60</option>
+                </select>
+                <small class="age_note">არასრულწლოვანი მომხმარებლები არ დაიშვებიან</small>
+                <small class="error" id="age_error"></small>
+            </div>
+            <!-- სქესის შეყვანა -->
+            <div class="input_box">
+                <label for="gender_input">სქესი</label>
+                <select id="gender_input" required>
+                    <option value="">აირჩიეთ სქესი</option>
+                    <option value="male">მამრობითი</option>
+                    <option value="female">მდედრობითი</option>
+                    <option value="other">სხვა</option>
+                </select>
+                <small class="error" id="gender_error"></small>
+            </div>
+            <!-- პროფესიის შეყვანა -->
+            <div class="input_box">
+                <label for="profession_input">პროფესია</label>
+                <input type="text" id="profession_input" required>
+                <small class="error" id="profession_error"></small>
+            </div>
+            <!-- ჰობის შეყვანა -->
+            <div class="input_box">
+                <label for="hobby_input">ჰობი</label>
+                <input type="text" id="hobby_input" required>
+                <small class="error" id="hobby_error"></small>
+            </div>
+            <!-- ქალაქის შეყვანა -->
+            <div class="input_box">
+                <label for="city_input">ქალაქი</label>
+                <select id="city_input" required>
+                    <option value="">აირჩიეთ ქალაქი</option>
+                    <option value="tbilisi">თბილისი</option>
+                    <option value="kutaisi">ქუთაისი</option>
+                    <option value="batumi">ბათუმი</option>
+                    <option value="zugdidi">ზუგდიდი</option>
+                    <option value="gori">გორი</option>
+                    <option value="rustavi">რუსთავი</option>
+                    <option value="poti">ფოთი</option>
+                    <option value="akhaltsikhe">ახალციხე</option>
+                    <option value="other">სხვა</option>
+                </select>
+                <small class="error" id="city_error"></small>
+            </div>
+            <!-- პროფილის შენახვის ღილაკი -->
+            <button type="submit" class="submit_btn">შენახვა</button>
+        </form>
+
+    </div>
+    <script src="profilesetup.js"></script>
+
+</body>
+</html>

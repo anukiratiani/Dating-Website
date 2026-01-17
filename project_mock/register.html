@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kinder - რეგისტრაცია</title>
+    <link rel="icon" type="image/png" href="images/logo no bg.png">
+    <!-- დავაკავშიროთ CSS ფაილს -->
+    <link rel="stylesheet" href="register.css">
+</head>
+<body>
+
+    <div class="container">
+        <!-- ლოგოს და სლოგანის გამოტანა -->
+        <div class="logo_box">
+            <img src="images/logo no bg.png" alt="Kinder logo" class="logo_img">
+            <p class="slogan_txt">a kinder way to meet</p>
+        </div>
+        <!-- აღწერის გამოტანა -->
+        <p class="main_txt">
+            Kinder არის საქართველოს ფარგლებში ფუნქციონირებადი გაცნობის ვებსაიტი,
+            რომელიც გეხმარება იპოვო ის ერთადერთი, ან რამდენიმე ;)
+        </p>
+        <!-- რეგისტრაციის სათაური -->
+        <h2 class="page_title">რეგისტრაცია</h2>
+        <!-- რეგისტრაციის ფორმა -->
+        <form id="register_form">
+
+            <div class="input_box">
+                <label for="email_input">
+                    ელფოსტა
+                    <span class="tooltip">?</span>
+                </label>
+                <input type="email" id="email_input" required>
+                <small class="error" id="email_error"></small>
+            </div>
+
+            <div class="input_box">
+                <label for="password_input">პაროლი</label>
+                <input type="password" id="password_input" required>
+                <small class="error" id="password_error"></small>
+            </div>
+        <!-- რეგისტრაციის ღილაკის გამოტანა -->
+            <button type="submit" class="submit_btn">რეგისტრაცია</button>
+        </form>
+
+        <div class="registration_url">
+            უკვე დარეგისტრირებული ხარ?
+            <a href="login.html">შესვლა</a>
+        </div>
+
+    </div>
+    <script src="register.js"></script>
+
+</body>
+</html>

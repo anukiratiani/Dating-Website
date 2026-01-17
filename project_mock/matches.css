@@ -1,0 +1,16 @@
+/* სექციის სათაური */
+.header_section {
+  margin-bottom: 30px;
+}
+
+/* --------------------------------------------------------- */
+/* მატჩების ბარათი */ 
+.match_card {
+  position: relative; /*ჩვეულებრივი პოზიცია რჩება, მაგრამ შეგიძლია შეცვალო მისი ადგილი */
+  border: 2px solid rgba(255, 79, 154, 0.15);
+}
+.match_card:hover { /* მაუსის მიტანისას ეფექტი */
+  box-shadow: 0 4px 8px rgba(255, 79, 154, 0.2);
+  transform: translateY(-5px);
+  transition: all 0.3s ease;
+}

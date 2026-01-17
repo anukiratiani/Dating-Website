@@ -1,0 +1,119 @@
+/* კონტეინერი */
+.profile_edit_container {
+    max-width: 700px;
+    margin: 0 auto;
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 40px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+}
+
+/* პროფილის ზედა ნაწილი (სახელი) */
+.profile_header {
+    text-align: center;
+    margin-bottom: 35px;
+}
+/* მომხმარებლის სახელის სტილი */
+.user_title {
+    color: #333;
+    font-size: 22px;
+    margin-top: 10px;
+    font-weight: 700;
+}
+
+/* ფორმის სტილები */
+.profile_form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.form_row {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* grid იყოფა ორ თანაბარ სვეტად */
+    gap: 20px;
+}
+
+/* ფორმის ველების სტილები */
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+/* ფორმის ველების სტილების სათაურები */
+.field label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #666;
+    margin-left: 5px;
+}
+
+.field input, 
+.field select {
+    padding: 12px 15px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    outline: none;
+    font-size: 14px;
+    transition: all 0.2s;
+    background: white;
+}
+
+.field input:focus, 
+.field select:focus {
+    border-color: #ff4f9a;
+    box-shadow: 0 0 5px rgba(255, 79, 154, 0.2);
+}
+
+/* ღილაკები */
+.form_actions {
+    margin-top: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    align-items: center;
+}
+
+.btn_save_changes {
+    width: 100%;
+    padding: 14px;
+    background: #ff4f9a;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 15px;
+    transition: background 0.3s;
+}
+
+.btn_save_changes:hover {
+    background: #e64489;
+}
+
+.btn_delete_profile {
+    background: none;
+    border: none;
+    color: #ff4f4f;
+    font-size: 13px;
+    cursor: pointer;
+    text-decoration: underline;
+    font-weight: 500;
+}
+
+.btn_delete_profile:hover {
+    color: #d43f3f;
+}
+
+/* რესპონსივი */
+@media (max-width: 600px) {
+    .form_row {
+        grid-template-columns: 1fr;
+    }
+    
+    .profile_edit_container {
+        padding: 20px;
+    }
+}

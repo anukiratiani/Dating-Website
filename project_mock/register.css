@@ -1,0 +1,218 @@
+/* --------------------------------------------------------- */
+/* სრული */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* --------------------------------------------------------- */
+/* ტანი */
+body {
+    min-height: 100vh;
+    /* ფერების გადასვლა ერთმანეთში დიაგონალურად */
+    background: linear-gradient(
+        135deg,
+        rgba(255, 105, 180, 0.15),
+        rgba(255, 182, 193, 0.25)
+    );
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* --------------------------------------------------------- */
+/* კონტეინერი */
+.container {
+    width: 100%;
+    max-width: 420px;
+    background: rgba(255, 255, 255, 0.6);
+    backdrop-filter: blur(10px);
+    padding: 32px;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+/* --------------------------------------------------------- */
+/* ლოგო & სლოგანი */
+.logo_box {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.logo_img {
+    width: 120px;
+    height: auto;
+    margin-bottom: 8px;
+}
+
+.slogan_txt {
+    font-size: 14px;
+    color: #777;
+}
+
+/* --------------------------------------------------------- */
+/* მთავარი ტექსტი */
+.main_txt {
+    font-size: 14px;
+    color: #444;
+    text-align: center;
+    margin-bottom: 24px;
+    /* მანძილი ტექსტის სტრიქონებს შორის */
+    line-height: 1.5;
+}
+
+/* --------------------------------------------------------- */
+/* სათაური */
+.page_title {
+    font-size: 22px;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 16px;
+    text-align: center;
+}
+
+/* --------------------------------------------------------- */
+/* კონტეინერი, რომელიც აერთიანებს სახელის და პაროლის ველებს */
+.input_box {
+    margin-bottom: 16px;
+}
+/* სახელის და პაროლის ველების სათაური */
+.input_box label {
+    display: block;
+    font-size: 14px;
+    margin-bottom: 6px;
+    color: #333;
+}
+/* ველები, სადაც მომხმარებელს შეაქვს ინფორმაცია */
+.input_box input {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    font-size: 14px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+/* ფოკუსის დროს ჩარჩოს მდგომარეობა */
+.input_box input:focus {
+    outline: none;
+    border-color: #ff4f9a;
+    box-shadow: 0 0 0 2px rgba(255, 79, 154, 0.2);
+}
+
+/* --------------------------------------------------------- */
+/* შეცდომა */
+.error {
+    font-size: 12px;
+    color: #d8000c;
+    margin-top: 4px;
+    min-height: 14px;
+}
+
+/* --------------------------------------------------------- */
+/* რეგისტრაციის ღილაკი */
+/* რეგისტრაციის ღილაკის მონაცემები */
+.submit_btn {
+    width: 100%;
+    padding: 12px;
+    margin-top: 8px;
+    background: #ff4f9a;
+    border: none;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: bold;
+    color: white;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+}
+
+/* მაუსის მიტანისას ღილაკის მდგომარეობა */
+.submit_btn:hover {
+    background: #e63f86;
+}
+
+/* ღილაკის დაჭერის მომენტში მდგომარეობა */
+.submit_btn:active {
+    transform: scale(0.98);
+}
+
+/* --------------------------------------------------------- */
+/* "შესვლა" ლინკი */
+/* მთლიანი ლინკის და ტექსტის მონაცემები */
+.registration_url {
+    margin-top: 20px;
+    font-size: 14px;
+    text-align: center;
+    color: #555;
+}
+/* ლინკის მონაცემები ("შესვლა") */
+.registration_url a {
+    color: #ff4f9a;
+    text-decoration: none;
+    font-weight: 500;
+}
+/* მაუსის მიტანისას ლინკის მდგომარეობა */
+.registration_url a:hover {
+    text-decoration: underline;
+}
+
+/* --------------------------------------------------------- */
+/* ელფოსტის ველის ინფორმატიული სიმბოლო */
+
+/* თავად სიმბოლო რაც თავიდან ჩანს */
+.tooltip {
+    display: inline-block; /* ელემენტი იქცევა როგორც ტექსტი */
+    width: 16px;
+    height: 16px;
+    background: #ff4f9a;
+    color: white;
+    border-radius: 50%;
+    text-align: center;
+    font-size: 12px;
+    line-height: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-left: 6px;
+    position: relative; /* პოზიციონირების მითითების ელემენტი ხდება მშობელი */
+}
+
+/* სიმბოლოზე მაუსის მიტანისას ეფექტი */
+.tooltip::after {
+    content: "ელფოსტა უნდა შეიცავდეს @ სიმბოლოს"; /* ტექსტი რომელიც გამოჩნდება */
+    position: absolute; /* აბსოლუტური პოზიციონირება */
+    bottom: 125%;
+    left: 50%;
+    transform: translateX(-50%); /* ცენტრში განთავსება ჰორიზონტალურად ცენტრულად */     
+    width: max-content;
+    background: #ff4f9a;
+    color: white;
+    padding: 4px 8px;
+    border-radius: 6px;
+    font-size: 12px;
+    white-space: nowrap; /* ტექსტი არ გადადის ახალ ხაზზე */
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s; /* გამოჩნდება 0,2 წამში */
+    z-index: 10; /* სხვა ელემენტების ზემოთა layer-ზე ჩანს */
+}
+
+.tooltip:hover::after {
+    opacity: 1; /* როცა მაუსზე მივიტანთ opacity შეიცვლება 0 -> 1 */
+}
+
+/* სხვა გაფართოების ეკრანისთვის თავსებადობა */
+/* თუ ეკრანის სიგანე 480px-ზე ნაკლებია */
+@media (max-width: 480px) {
+    .container {
+        padding: 24px;
+    }
+
+    .logo_img {
+        width: 100px;
+    }
+
+    .page_title {
+        font-size: 20px;
+    }
+}

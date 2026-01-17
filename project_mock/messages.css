@@ -1,0 +1,260 @@
+/* --------------------------------------------------------- */
+/* მესენჯერის მთავარი კონტეინერი */
+.messenger_container {
+  display: flex;
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(10px);
+  height: calc(100vh - 60px);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+/* --------------------------------------------------------- */
+/* მარცხენა პანელი */
+/* მთლიანი მარცხენა სვეტი, რომელიც შეიცავს "კონტაქტები" და ხალხის სიას */
+.threads_list {
+  width: 300px;
+  height: 100%;
+  border-right: 2px solid rgba(0, 0, 0, 0.2);
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(180deg, rgba(255, 79, 154, 0.05), rgba(0, 0, 0, 0.02));
+}
+
+/* სათაური "კონტაქტები" */
+.threads_header {
+  padding: 18px 20px;
+  border-bottom: 2px solid rgba(0, 0, 0, 0.2);
+  flex: 0 0 auto;
+  background: rgba(255, 79, 154, 0.08);
+}
+
+.threads_header h3 {
+  color: #1a1a1a;
+  font-weight: 600;
+  font-size: 18px;
+  margin: 0;
+}
+
+/* ხალხის სია */
+.threads_container {
+  flex: auto;
+  overflow-y: auto; /* სქროლვის მხარდაჭერა */
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 10px 0;
+}
+
+/* თითოეული კონტაქტი */
+.thread {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 15px;
+  cursor: pointer;
+  border-radius: 10px;
+  margin: 0 10px;
+  transition: all 0.3s;
+  border: 2px solid transparent;
+}
+
+/* თითოეული კონტაქტი მაუსის მიტანისას */
+.thread:hover {
+  background: rgba(255, 79, 154, 0.1);
+  border: 2px solid rgba(255, 79, 154, 0.3);
+}
+
+/* ფოტო */
+.thread_avatar {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  border: 2px solid rgba(0, 0, 0, 0.2);
+  object-fit: cover;
+}
+
+/* სახელი & გვარი */
+.thread_name {
+  font-weight: 500;
+  font-size: 15px;
+  white-space: nowrap; /* ტექსტი არ გადავა ახალ ხაზზე */
+  overflow: hidden;
+  text-overflow: ellipsis; /* თუ ტექსტი აღარ ეტევა, დაემატება "..." */
+  color: #1a1a1a;
+}
+
+/* --------------------------------------------------------- */
+/* მარჯვენა პანელი */
+/* მთლიანი მარჯვენა სვეტი, რომელიც შეიცავს ჩათს */
+.chat_window {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+/* სანამ ჩათი არ არის არჩეული */
+.no_chat_selected {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #888;
+  font-size: 18px;
+  font-weight: 500;
+}
+
+/* --------------------------------------------------------- */
+/* არჩეული ჩათი */
+.active_chat_layout {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+/* ჩათის სათაური */
+.chat_header {
+  padding: 18px 25px;
+  background: linear-gradient(135deg, rgba(255, 79, 154, 0.1), rgba(0, 0, 0, 0.05));
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 2px solid rgba(0, 0, 0, 0.2);
+  font-size: 18px;
+  font-weight: 600;
+  color: #1a1a1a;
+}
+
+/* შეტყობინებების არე */
+.messages_area {
+  flex: 1; /* იკავებს მთელ დარჩენილ სივრცეს */
+  overflow-y: auto; /* სქროლვის მხარდაჭერა */
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 25px;
+  background: rgba(255, 255, 255, 0.3);
+  margin: 15px;
+  border: 2px solid rgba(0, 0, 0, 0.25);
+  border-radius: 15px;
+  box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+/* შეტყობინების სტილი */
+.message {
+  padding: 12px 18px;
+  border-radius: 18px;
+  max-width: 65%;
+  word-wrap: break-word; /* ტექსტის გადატანა ახალ ხაზზე საჭიროების შემთხვევაში */
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  position: relative;
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.message.me { /* ჩემი შეტყობინებები */
+  background: linear-gradient(135deg, #ff4f9a, #ff6b9d);
+  color: white;
+  align-self: flex-end;
+  border: 2px solid rgba(0, 0, 0, 0.15);
+  margin-right: 5px;
+}
+
+.message.other { /* სხვა მომხმარებლის შეტყობინებები */
+  background: #ffffff;
+  color: #1a1a1a;
+  align-self: flex-start;
+  border: 2px solid rgba(0, 0, 0, 0.2);
+  margin-left: 5px;
+}
+
+/* ტექსტის შეყვანის არე*/
+.chat_input_area {
+  padding: 18px 25px;
+  background: linear-gradient(135deg, rgba(0, 0, 0, 0.05), rgba(255, 79, 154, 0.08));
+  display: flex; /* input + ღილაკი ერთ ხაზში */
+  gap: 12px;
+  border-top: 2px solid rgba(0, 0, 0, 0.2);
+  align-items: center;
+}
+
+/* ტექსტის შეყვანის არე - ინპუტი */
+.chat_input_area input {
+  flex: 1;
+  padding: 14px 20px;
+  border: 2px solid rgba(0, 0, 0, 0.25);
+  border-radius: 25px;
+  outline: none;
+  background: #ffffff;
+  font-size: 15px;
+  transition: all 0.3s;
+}
+
+/* ტექსტის შეყვანის არე - ინპუტის ფოკუსი */
+.chat_input_area input:focus {
+  border-color: #ff4f9a;
+  box-shadow: 0 0 0 3px rgba(255, 79, 154, 0.15);
+}
+
+.chat_input_area input::placeholder {
+  color: #999;
+}
+
+/* გაგზავნის ღილაკი */
+.btn_send {
+  background: linear-gradient(135deg, #1a1a1a, #3d3d3d);
+  color: white;
+  border: 2px solid rgba(0, 0, 0, 0.4);
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  flex-shrink: 0;
+}
+
+/* გაგზავნის ღილაკის hover */
+.btn_send:hover {
+  background: linear-gradient(135deg, #ff4f9a, #ff6b9d);
+  border-color: #ff4f9a;
+  transform: scale(1.08); /* გაზრდა */
+  box-shadow: 0 6px 18px rgba(255, 79, 154, 0.4);
+}
+
+/* გაგზავნის ღილაკის active */
+.btn_send:active {
+  transform: scale(0.95); /* შემცირება */
+}
+
+/* გაგზავნის ღილაკის საწყისი მდგომარეობა */
+.btn_send::before {
+  content: '➤';
+  color: white;
+  font-size: 18px;
+  margin-left: 3px;
+}
+
+/* ეკრანის გაფართოების შესაბამისი დიზაინი */
+@media (max-width: 768px) {
+  .threads_list {
+    width: 80px;
+  }
+  .threads_header h3 {
+    display: none;
+  }
+  .thread_name {
+    display: none;
+  }
+  .messages_area {
+    margin: 10px;
+    padding: 15px;
+  }
+}
